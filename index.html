@@ -1,1522 +1,363 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="handbook">
-  <title>Polityka Prywatności i Zarządzanie Danymi – Państwa Miasta</title>
-  <style>
-    :root {
-      color-scheme: light;
-
-      /* Page and surfaces */
-      --background: #ffffff;
-      --surface-container-low: #f3f2f1;
-      --surface-container: #e8e7e5;
-      --surface-container-high: #dbdad9;
-
-      /* Ink */
-      --on-surface: #0b0c0c;
-      --on-surface-variant: #505a5f;
-
-      /* Rules */
-      --outline: #0b0c0c;
-      --outline-variant: #b1b4b6;
-      --card-border: #dcdcdc;
-
-      /* Accents */
-      --primary: #162e51;
-      --on-primary: #ffffff;
-      --primary-container: #d2e2f1;
-      --on-primary-container: #0c2d4a;
-      --secondary: #4c2c92;
-      --tertiary: #1a569e;
-      --error: #d4351c;
-      --on-error: #ffffff;
-
-      /* Semantic status tokens */
-      --positive: #00703c;
-      --on-positive: #ffffff;
-      --positive-container: #e7f5eb;
-      --on-positive-container: #084c28;
-
-      --warning: #b55600;
-      --on-warning: #ffffff;
-      --warning-container: #fff4e5;
-      --on-warning-container: #5c2b00;
-
-      --focus: #ffdd00;
-
-      /* Badges and Callouts */
-      --badge-neutral-bg: #e8e7e5;
-      --badge-neutral-text: #0b0c0c;
-      --badge-alert-bg: #fde8e8;
-      --badge-alert-text: #8a1313;
-
-      /* Shadows and groundings */
-      --shadow-primary: #091526;
-      --shadow-secondary: #858686;
-      --button-ground: 0 2px 0 var(--shadow-primary);
-      --button-ground-secondary: 0 2px 0 var(--shadow-secondary);
-
-      /* Typography - Pure System Fonts */
-      --font-headline: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-label: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-
-      /* Shapes - Handbook square aesthetic */
-      --rounded: 0px;
-      --rounded-lg: 0px;
-      --rounded-full: 0px;
-
-      /* Style effects */
-      --top-index-rule: 6px solid var(--primary);
-      --inset-rule: 5px solid var(--tertiary);
-      --warning-rule: 5px solid var(--warning);
-      --error-rule: 5px solid var(--error);
-      --success-rule: 5px solid var(--positive);
-
-      /* Spacing scale */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
-
-      /* Type scale */
-      --display-size: clamp(2rem, 1.4rem + 2.5vw, 3.125rem);
-      --headline-size: clamp(1.4rem, 1.15rem + 1.2vw, 2.125rem);
-      --subhead-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.35rem);
-      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-      --label-size: 0.8125rem;
-
-      /* Transitions */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-    }
-
-    /* Base Reset */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.6;
-    }
-
-    header {
-      position: static !important;
-    }
-
-    .page-grid {
-      display: grid;
-      gap: var(--space-xl);
-      padding: var(--space-lg);
-      max-width: 1140px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-
-    .page-grid * {
-      min-width: 0;
-    }
-
-    /* Skip link */
-    .skip-link {
-      position: absolute;
-      top: -9999px;
-      left: var(--space-md);
-      background: var(--focus);
-      color: var(--on-surface);
-      padding: var(--space-sm) var(--space-md);
-      font-weight: 700;
-      z-index: 1000;
-      text-decoration: none;
-    }
-
-    .skip-link:focus {
-      top: var(--space-md);
-    }
-
-    /* Focus States */
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Top Handbook Masthead */
-    .top-bar {
-      border-top: var(--top-index-rule);
-      background-color: var(--surface-container-low);
-      border-bottom: 1px solid var(--outline-variant);
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    .top-bar-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    .brand-title {
-      font-size: var(--subhead-size);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .brand-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-      font-size: var(--label-size);
-      font-family: var(--font-label);
-      color: var(--on-surface-variant);
-    }
-
-    .meta-tag {
-      background-color: var(--surface-container);
-      padding: var(--space-xs) var(--space-sm);
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface);
-      font-weight: 600;
-    }
-
-    .meta-tag.tag-accent {
-      background-color: var(--primary-container);
-      border-color: var(--tertiary);
-      color: var(--on-primary-container);
-    }
-
-    /* Navigation Quick Jump */
-    .quick-nav {
-      background-color: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      padding: var(--space-md);
-    }
-
-    .quick-nav-title {
-      font-size: var(--label-size);
-      font-family: var(--font-label);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-sm);
-      font-weight: 700;
-    }
-
-    .quick-nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .quick-nav-link {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--tertiary);
-      text-decoration: underline;
-      padding: var(--space-xs) var(--space-sm);
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
-    }
-
-    .quick-nav-link:hover {
-      background-color: var(--surface-container);
-      color: var(--primary);
-    }
-
-    /* Main Sections */
-    .doc-section {
-      background-color: var(--background);
-      border: 1px solid var(--card-border);
-      padding: var(--space-xl);
-    }
-
-    .section-hero {
-      background-color: var(--surface-container-low);
-      border-left: var(--inset-rule);
-      padding: var(--space-xl);
-    }
-
-    h1, h2, h3, h4 {
-      font-family: var(--font-headline);
-      color: var(--on-surface);
-      line-height: 1.25;
-      margin-top: 0;
-      letter-spacing: -0.015em;
-    }
-
-    h1 {
-      font-size: var(--display-size);
-      font-weight: 800;
-      margin-bottom: var(--space-md);
-    }
-
-    h2 {
-      font-size: var(--headline-size);
-      font-weight: 700;
-      margin-bottom: var(--space-md);
-      padding-bottom: var(--space-xs);
-      border-bottom: 2px solid var(--outline);
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    h3 {
-      font-size: var(--subhead-size);
-      font-weight: 700;
-      margin-top: var(--space-lg);
-      margin-bottom: var(--space-sm);
-    }
-
-    p {
-      margin-top: 0;
-      margin-bottom: var(--space-md);
-      max-width: 78ch;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .lead-text {
-      font-size: 1.1875rem;
-      font-weight: 500;
-      color: var(--on-surface);
-      line-height: 1.55;
-      margin-bottom: var(--space-md);
-    }
-
-    /* Callout Boxes */
-    .callout {
-      padding: var(--space-md) var(--space-lg);
-      margin: var(--space-lg) 0;
-      background-color: var(--surface-container-low);
-      border-left: var(--inset-rule);
-    }
-
-    .callout-warning {
-      background-color: var(--warning-container);
-      border-left: var(--warning-rule);
-      color: var(--on-warning-container);
-    }
-
-    .callout-warning p, .callout-warning strong {
-      color: var(--on-warning-container);
-    }
-
-    .callout-error {
-      background-color: var(--badge-alert-bg);
-      border-left: var(--error-rule);
-      color: var(--badge-alert-text);
-    }
-
-    .callout-error p, .callout-error strong {
-      color: var(--badge-alert-text);
-    }
-
-    .callout-success {
-      background-color: var(--positive-container);
-      border-left: var(--success-rule);
-      color: var(--on-positive-container);
-    }
-
-    .callout-title {
-      font-weight: 800;
-      font-size: 1.0625rem;
-      margin-bottom: var(--space-xs);
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    /* Grid layout for comparison cards */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: var(--space-lg);
-      margin: var(--space-lg) 0;
-    }
-
-    .info-card {
-      background-color: var(--background);
-      border: 2px solid var(--outline);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .info-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: var(--space-sm);
-      border-bottom: 1px solid var(--outline-variant);
-      padding-bottom: var(--space-xs);
-    }
-
-    .info-card-title {
-      font-size: 1.125rem;
-      font-weight: 700;
-      margin: 0;
-      color: var(--primary);
-    }
-
-    .info-card-badge {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      padding: 0 var(--space-xs);
-      background-color: var(--surface-container);
-    }
-
-    /* Numbered steps in Handbook style */
-    .step-list {
-      display: grid;
-      gap: var(--space-md);
-      margin: var(--space-lg) 0;
-    }
-
-    .step-item {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: var(--space-md);
-      background-color: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      padding: var(--space-md);
-      align-items: start;
-    }
-
-    .step-number {
-      width: 48px;
-      height: 48px;
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-weight: 800;
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-label);
-    }
-
-    .step-body-title {
-      font-weight: 700;
-      font-size: 1.0625rem;
-      margin-bottom: var(--space-xs);
-      color: var(--primary);
-    }
-
-    /* Form & Interactive Generator */
-    .generator-box {
-      border: 2px solid var(--outline);
-      background-color: var(--background);
-      padding: var(--space-xl);
-      margin: var(--space-lg) 0;
-    }
-
-    .form-group {
-      margin-bottom: var(--space-lg);
-    }
-
-    .form-label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9375rem;
-      margin-bottom: var(--space-xs);
-      color: var(--on-surface);
-    }
-
-    .form-label-optional {
-      font-weight: 400;
-      color: var(--on-surface-variant);
-      font-size: 0.875rem;
-      margin-left: var(--space-xs);
-    }
-
-    .form-hint {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      margin-top: var(--space-xs);
-      line-height: 1.4;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: var(--space-sm) var(--space-md);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      border: 2px solid var(--outline);
-      background-color: var(--background);
-      color: var(--on-surface);
-      border-radius: var(--rounded);
-    }
-
-    .form-control:focus {
-      outline: 3px solid var(--focus);
-      outline-offset: 1px;
-      border-color: var(--primary);
-    }
-
-    select.form-control {
-      cursor: pointer;
-      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%230B0C0C%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E');
-      background-repeat: no-repeat;
-      background-position: right 1rem center;
-      background-size: 0.65rem auto;
-      padding-right: 2.5rem;
-    }
-
-    /* Buttons */
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: center;
-      margin-top: var(--space-lg);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-lg);
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: 2px solid var(--primary);
-      border-radius: var(--rounded);
-      transition: background-color var(--dur-micro) var(--ease-out);
-      min-height: 48px;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      box-shadow: var(--button-ground);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--tertiary);
-      border-color: var(--tertiary);
-    }
-
-    .btn-primary:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    .btn-secondary {
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      border: 2px solid var(--outline);
-      box-shadow: var(--button-ground-secondary);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--surface-container);
-    }
-
-    .btn-secondary:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    .btn-copy {
-      padding: var(--space-xs) var(--space-md);
-      font-size: 0.875rem;
-      min-height: 38px;
-    }
-
-    /* Live Preview Box */
-    .preview-box {
-      margin-top: var(--space-lg);
-      border: 1px solid var(--outline-variant);
-      background-color: var(--surface-container-low);
-      padding: var(--space-md);
-    }
-
-    .preview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: var(--space-xs);
-    }
-
-    .preview-title {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--on-surface-variant);
-    }
-
-    .preview-text {
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
-      padding: var(--space-md);
-      margin: var(--space-xs) 0 0 0;
-      color: var(--on-surface);
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    /* Copy notification toast */
-    .toast-feedback {
-      display: none;
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--positive-container);
-      color: var(--on-positive-container);
-      border: 2px solid var(--positive);
-      font-weight: 700;
-      font-size: 0.9375rem;
-      margin-top: var(--space-md);
-    }
-
-    /* Direct Contact Box */
-    .contact-box {
-      background-color: var(--surface-container-low);
-      border: 2px solid var(--outline);
-      padding: var(--space-lg);
-      margin: var(--space-lg) 0;
-    }
-
-    .contact-email-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-md);
-      margin: var(--space-sm) 0;
-    }
-
-    .contact-email-address {
-      font-family: var(--font-label);
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--primary);
-      padding: var(--space-xs) var(--space-sm);
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
-      word-break: break-all;
-    }
-
-    /* Tables */
-    .table-container {
-      overflow-x: auto;
-      margin: var(--space-lg) 0;
-      border: 1px solid var(--outline-variant);
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9375rem;
-      text-align: left;
-    }
-
-    .data-table th, .data-table td {
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
-      vertical-align: top;
-    }
-
-    .data-table th {
-      background-color: var(--surface-container-low);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 2px solid var(--outline);
-      color: var(--on-surface);
-    }
-
-    .data-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .data-table tr:nth-child(even) td {
-      background-color: var(--surface-container-low);
-    }
-
-    /* FAQ accordion / details */
-    .faq-details {
-      border: 1px solid var(--outline-variant);
-      background-color: var(--background);
-      margin-bottom: var(--space-sm);
-    }
-
-    .faq-details[open] {
-      border-color: var(--primary);
-    }
-
-    .faq-summary {
-      padding: var(--space-md);
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: var(--surface-container-low);
-      list-style: none;
-    }
-
-    .faq-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-summary:hover {
-      background-color: var(--surface-container);
-    }
-
-    .faq-content {
-      padding: var(--space-md);
-      border-top: 1px solid var(--outline-variant);
-    }
-
-    /* Footer */
-    .doc-footer {
-      border-top: 2px solid var(--outline);
-      padding: var(--space-xl) var(--space-lg);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      font-size: 0.9375rem;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-lg);
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-sm);
-        gap: var(--space-lg);
-      }
-
-      .doc-section, .section-hero, .generator-box {
-        padding: var(--space-md);
-      }
-
-      .button-group {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .step-item {
-        grid-template-columns: 1fr;
-      }
-
-      .step-number {
-        width: 36px;
-        height: 36px;
-        font-size: 1.1rem;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polityka Prywatności - Państwa Miasta</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-color: #1e293b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e1;
+            --accent-bg: #eff6ff;
+            --warning-bg: #fffbeb;
+            --warning-border: #f59e0b;
+            --warning-text: #92400e;
+            --code-bg: #f1f5f9;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px 12px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 20px auto;
+            padding: 32px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-top: 0;
+            font-size: 1.95rem;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-top: 32px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            font-size: 1.35rem;
+        }
+
+        h3 {
+            color: #2563eb;
+            margin-top: 22px;
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            color: var(--warning-text);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .form-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #0f172a;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Przejdź do treści głównej</a>
 
-  <!-- Top bar with game identification -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-title">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="0"></rect>
-          <path d="M3 9h18"></path>
-          <path d="M9 21V9"></path>
-        </svg>
-        <span>Państwa Miasta – Informator i Portal RODO</span>
-      </div>
-      <div class="brand-meta">
-        <span class="meta-tag tag-accent">ID: com.panstwamiastahuba.game</span>
-        <span class="meta-tag">Wersja dokumentu: 3.0</span>
-        <span class="meta-tag">Aktualizacja: 11 listopada 2026 r.</span>
-      </div>
-    </div>
-  </header>
-
-  <div class="page-grid" id="main-content">
-
-    <!-- Hero / Scope Section -->
-    <section class="section-hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Polityka Prywatności oraz Procedura Usunięcia Konta i Danych</h1>
-      <p class="lead-text">
-        Oficjalny rejestr przetwarzania danych osobowych oraz publiczny punkt obsługi żądań usunięcia konta dla gry mobilnej <strong>Państwa Miasta</strong> (identyfikator pakietu: <code>com.panstwamiastahuba.game</code>).
-      </p>
-      
-      <div class="callout callout-warning">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-          <span>Ważna informacja o publikacji statycznej</span>
+<div class="container">
+    <header>
+        <h1>Polityka Prywatności Aplikacji „Państwa Miasta”</h1>
+        <div class="meta">
+            <strong>Ostatnia aktualizacja:</strong> 26 listopada 2026 r. | 
+            <strong>Wersja:</strong> 2.1 | 
+            <strong>Package Name:</strong> <code>com.panstwamiastahuba.game</code>
         </div>
-        <p>
-          Niniejsza witryna jest publikowana w architekturze statycznej (GitHub Pages). Strona <strong>nie wysyła formularzy automatycznie ani nie zapisuje żadnych danych w sesji czy na serwerze pośredniczącym</strong>. Złożenie żądania przez stronę polega na przygotowaniu gotowej wiadomości w Twoim lokalnym programie pocztowym (poprzez protokół <code>mailto:</code>) lub samodzielnym skopiowaniu treści i wysłaniu e-maila na adres: <strong>ambroziak.hub@gmail.com</strong>.
-        </p>
-      </div>
+    </header>
 
-      <!-- Quick nav -->
-      <nav class="quick-nav" aria-label="Spis treści dokumentu">
-        <div class="quick-nav-title">Nawigacja w dokumencie</div>
-        <ul class="quick-nav-links">
-          <li><a href="#admin-info" class="quick-nav-link">1. Administrator i Zakres</a></li>
-          <li><a href="#inapp-deletion" class="quick-nav-link">2. Usunięcie w Aplikacji</a></li>
-          <li><a href="#web-form" class="quick-nav-link">3. Generator E-mail Wniosku</a></li>
-          <li><a href="#data-scope" class="quick-nav-link">4. Co Zostaje Usunięte a Co Pozostaje</a></li>
-          <li><a href="#accounts-types" class="quick-nav-link">5. Metody Logowania i Typy Kont</a></li>
-          <li><a href="#legal-basis" class="quick-nav-link">6. Podstawy Prawne (RODO)</a></li>
-          <li><a href="#faq-section" class="quick-nav-link">7. Pytania i Odpowiedzi</a></li>
+    <section>
+        <h2>1. Wstęp i Administrator Danych</h2>
+        <p>Szanujemy Twoją prywatność i dbamy o ochronę Twoich danych osobowych. Niniejszy dokument wyjaśnia zasady zbierania, przetwarzania, przechowywania i ochrony danych w związku z korzystaniem z mobilnej aplikacji <strong>Państwa Miasta</strong> (stworzonej w technologii Flutter i opublikowanej w sklepie Google Play Store).</p>
+        <p>Administratorem Twoich danych osobowych jest:</p>
+        <ul>
+            <li><strong>Wydawca / Administrator:</strong> Hubert Ambroziak (osoba prywatna)</li>
+            <li><strong>Kontakt e-mail:</strong> <a href="mailto:ambroziak.hub@gmail.com">ambroziak.hub@gmail.com</a></li>
         </ul>
-      </nav>
     </section>
 
-    <!-- Section 1: Administrator Details -->
-    <section class="doc-section" id="admin-info" aria-labelledby="admin-heading">
-      <h2 id="admin-heading">1. Administrator Danych i Infrastruktura</h2>
-      
-      <p>
-        Administratorem danych osobowych graczy w aplikacji <strong>Państwa Miasta</strong> jest <strong>Hubert Ambroziak</strong> (osoba fizyczna prowadząca niezależną działalność deweloperską).
-      </p>
+    <section>
+        <h2>2. Jakie dane zbieramy i w jakim celu?</h2>
+        <p>Gromadzimy wyłącznie dane niezbędne do prawidłowego funkcjonowania Aplikacji, w tym obsługi rejestracji, rozgrywki sieciowej, profilu gracza, funkcji społecznościowych, wyświetlania reklam oraz moderacji bezpieczeństwa.</p>
 
-      <div class="card-grid">
-        <div class="info-card">
-          <div class="info-card-header">
-            <h3 class="info-card-title">Kontakt z Administratorem</h3>
-            <span class="info-card-badge">E-MAIL</span>
-          </div>
-          <p>
-            Wszelkie zapytania, wnioski o realizację praw wynikających z RODO oraz kwestie techniczne należy kierować na dedykowaną skrzynkę pocztową:
-          </p>
-          <p>
-            <strong>ambroziak.hub@gmail.com</strong>
-          </p>
-        </div>
+        <h3>A. Konta Użytkowników i Metody Logowania (Firebase Auth)</h3>
+        <p>Aplikacja obsługuje trzy metody autoryzacji i logowania:</p>
+        <ul>
+            <li><strong>Konto Google (Google Sign-In):</strong> Pobierany jest unikalny identyfikator Firebase (UID) oraz adres e-mail powiązany z kontem Google. W przypadku wyboru tej metody logowania, z profilu Google może zostać pobrana również publiczna nazwa profilowa oraz zdjęcie profilowe. <em>Zdjęcie i nazwa nie są wymagane od każdego gracza i są przetwarzane wyłącznie wtedy, gdy użytkownik zdecyduje się zalogować przez Google.</em></li>
+            <li><strong>Konto E-mail i Hasło:</strong> Przypisywany jest unikalny identyfikator Firebase (UID) oraz adres e-mail podany podczas rejestracji. Hasło jest przetwarzane bezpośrednio przez usługe Firebase Authentication i nie jest przechowywane w postaci jawnej ani widoczne dla Administratora.</li>
+            <li><strong>Konto Gościa / Anonimowe:</strong> Przypisywany jest tymczasowy identyfikator Firebase (UID). Przy tym trybie nie są wymagane ani zbierane dane osobowe, takie jak adres e-mail, imię czy zdjęcie. <em>Samo odinstalowanie aplikacji nie usuwa automatycznie konta gościa z bazy – dane pozostają do momentu ich usunięcia lub zgłoszenia.</em></li>
+        </ul>
+        <p><em>Wyjaśnienie identyfikatorów:</em> Identyfikator Firebase UID jest unikalnym ciągiem znaków przypisywanym w bazie aplikacji, odrębnym od wewnętrznych identyfikatorów konta Google.</p>
 
-        <div class="info-card">
-          <div class="info-card-header">
-            <h3 class="info-card-title">Dostawcy i Infrastruktura</h3>
-            <span class="info-card-badge">FIREBASE</span>
-          </div>
-          <p>
-            Aplikacja korzysta z usług Google Firebase (Google Ireland Limited / Google LLC):
-          </p>
-          <ul>
-            <li><strong>Firebase Authentication</strong> – zarządzanie logowaniem i identyfikatorami sesji.</li>
-            <li><strong>Firebase Realtime Database</strong> – stan rozgrywki, rankingi, synchronizacja czatu.</li>
-          </ul>
-          <p class="form-hint">
-            Aplikacja nie używa zewnętrznych sieci reklamowych (brak SDK AdMob). Witryna używa wyłącznie czcionek systemowych urządzenia.
-          </p>
-        </div>
+        <h3>B. Dane Rozgrywki, Profilu, Aktywności i Przedmiotów Wirtualnych</h3>
+        <ul>
+            <li><strong>Profil gracza:</strong> Pseudonim (nickname), awatar/zdjęcie profilowe, odblokowane osiągnięcia oraz odznaki.</li>
+            <li><strong>Status aktywności:</strong> Status obecności w sieci (online/offline) oraz czas ostatniej aktywności.</li>
+            <li><strong>Dane rozgrywki:</strong> Treść odpowiedzi w rundach i kategoriach, wyniki punktowe, statystyki oraz historia gier.</li>
+            <li><strong>Relacje społecznościowe:</strong> Lista znajomych, zaproszenia do gry oraz lista zablokowanych użytkowników (blocklists).</li>
+            <li><strong>Wirtualna waluta i kosmetyki:</strong> Stan posiadanych monet LexiCoins (darmowej waluty kosmetycznej w grze) oraz odblokowane przedmioty kosmetyczne przypisane do konta.</li>
+            <li><strong>Przechowywanie:</strong> Powyższe dane są zapisywane w bazie <strong>Firebase Realtime Database</strong>.</li>
+        </ul>
 
-        <div class="info-card">
-          <div class="info-card-header">
-            <h3 class="info-card-title">Waluta w Grze (LexiCoins)</h3>
-            <span class="info-card-badge">BEZPŁATNA</span>
-          </div>
-          <p>
-            Monety <strong>LexiCoins</strong> są wewnątrzgrową walutą punktową/kosmetyczną zdobywaną wyłącznie za osiągnięcia w rozgrywce (np. wygrane rundy, odgadywanie haseł).
-          </p>
-          <p>
-            Gra <strong>nie zawiera mikropłatności</strong>, nie przetwarza danych kart płatniczych ani nie prowadzi rozliczeń finansowych w ramach sklepu Google Play.
-          </p>
-        </div>
-      </div>
+        <h3>C. Wiadomości Czatu i Zgłoszenia Moderacyjne (`moderationReports`)</h3>
+        <ul>
+            <li><strong>Czat i Wiadomości Prywatne (1:1):</strong> Treść wiadomości wysyłanych na czacie pokoju oraz w konwersacjach prywatnych, znaczniki czasu (timestamp) oraz identyfikatory graczy.</li>
+            <li><strong>Zgłoszenia Moderacyjne:</strong> W celu zapewnienia bezpieczeństwa gracze mogą zgłaszać nieodpowiednie treści lub naruszenia. Zgłoszenie zapisuje kopię treści/wiadomości, identyfikator zgłaszającego (reporter UID), zgłaszanego (reported UID), powód oraz znacznik czasu.</li>
+            <li><strong>Procedura i retencja:</strong> Zgłoszenia są przeglądane ręcznie przez Administratora i przechowywane przez okres niezbędny do wyjaśnienia sprawy (standardowo do 12 miesięcy od zgłoszenia lub do 180 dni od zamknięcia sprawy).</li>
+        </ul>
 
-      <div class="callout">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <span>Brak przetwarzania danych biometrycznych</span>
-        </div>
-        <p>
-          Aplikacja Państwa Miasta <strong>w żadnym momencie nie pobiera, nie przetwarza ani nie przechowuje danych biometrycznych</strong> (np. skanów twarzy, linii papilarnych ani próbek głosu). Logowanie biometryczne (jeśli występuje na urządzeniu gracza) jest realizowane w całości przez system operacyjny telefonu (Android KeyStore) i aplikacja nie ma do tych danych dostępu.
-        </p>
-      </div>
+        <h3>D. Dane Techniczne, Identyfikatory i Usługi Reklamowe (Google AdMob)</h3>
+        <ul>
+            <li><strong>Uprawnienia:</strong> Aplikacja wymaga podstawowego uprawnienia dostępu do Internetu (<code>android.permission.INTERNET</code>).</li>
+            <li><strong>Usługi Reklamowe (Google AdMob):** Aplikacja wyświetla reklamy dostarczane przez usługę **Google AdMob** (Google Ireland Limited / Google LLC). ID Wydawcy: <code>pub-8974430725932588</code>.</li>
+            <li><strong>Zbierane dane reklamowe przez SDK AdMob:</strong>
+                <ul>
+                    <li>Reklamowy identyfikator urządzenia (Google Advertising ID / GAID / AAID).</li>
+                    <li>Adres IP (geolokalizacja ogólna oraz ochrona przed oszustwami reklamowymi).</li>
+                    <li>Dane o interakcjach z reklamami (wyświetlenia, kliknięcia) oraz dane diagnostyczne.</li>
+                </ul>
+            </li>
+            <li><strong>Zarządzanie personalizacją reklam:</strong> Użytkownik może zresetować identyfikator GAID lub wyłączyć personalizację reklam w ustawieniach systemu Android (<em>Ustawienia &rarr; Google &rarr; Reklamy</em>).</li>
+        </ul>
     </section>
 
-    <!-- Section 2: In-App Deletion -->
-    <section class="doc-section" id="inapp-deletion" aria-labelledby="inapp-heading">
-      <h2 id="inapp-heading">2. Procedura Usunięcia Konta Bezpośrednio w Aplikacji</h2>
-      
-      <p>
-        Zgodnie z wymaganiami Google Play, najprostszą i zalecaną metodą usunięcia konta oraz powiązanych danych jest skorzystanie z wbudowanej funkcji wewnątrz gry na Twoim telefonie.
-      </p>
-
-      <div class="step-list">
-        <div class="step-item">
-          <div class="step-number">1</div>
-          <div class="step-body">
-            <div class="step-body-title">Uruchom aplikację na telefonie</div>
-            <p>Otwórz grę Państwa Miasta i upewnij się, że jesteś zalogowany na konto, które chcesz trwale skasować.</p>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-number">2</div>
-          <div class="step-body">
-            <div class="step-body-title">Przejdź do Profilu Gracza</div>
-            <p>W menu głównym gry dotknij kafelka lub ikony swojego <strong>Profilu Gracza</strong> (ikona awatara / nazwy użytkownika w górnej części ekranu).</p>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-number">3</div>
-          <div class="step-body">
-            <div class="step-body-title">Naciśnij „Usuń konto i zresetuj postępy”</div>
-            <p>Przewiń widok profilu w dół. Na samym dole znajduje się czerwony przycisk oznaczony dokładnie jako <strong>„Usuń konto i zresetuj postępy”</strong>.</p>
-          </div>
-        </div>
-
-        <div class="step-item">
-          <div class="step-number">4</div>
-          <div class="step-body">
-            <div class="step-body-title">Potwierdź operację usunięcia</div>
-            <p>W oknie dialogowym potwierdź żądanie. Aplikacja podejmie próbę usunięcia konta Firebase Authentication i rozpoznanych danych z bazy; błąd może przerwać lub pozostawić część operacji niewykonaną.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="callout callout-warning">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <span>Ważna uwaga techniczna: wymóg połączenia sieciowego</span>
-        </div>
-        <p>
-          Proces usunięcia w aplikacji <strong>wymaga aktywnego i stabilnego połączenia z Internetem</strong>. Nie należy obiecywać ani zakładać natychmiastowego wymazania w trybie offline. W przypadku wystąpienia błędu sieciowego, braku zasięgu lub przeciążenia bazy danych operacja może zakończyć się niepowodzeniem. W razie niepewności co do skuteczności usunięcia skorzystaj z poniższego generatora e-mail.
-        </p>
-      </div>
+    <section>
+        <h2>3. Zewnętrzni Dostawcy Usług</h2>
+        <p>Infrastrukturę serwerową, autoryzację oraz obsługę reklam dostarcza firma <strong>Google Ireland Limited / Google LLC</strong>:</p>
+        <ul>
+            <li><strong>Firebase Authentication</strong> – bezpieczne uwierzytelnianie użytkowników.</li>
+            <li><strong>Firebase Realtime Database</strong> – baza danych rozgrywki, czatu, znajomych i zgłoszeń moderacyjnych.</li>
+            <li><strong>Google AdMob</strong> – usługa wyświetlania i pomiaru skuteczności reklam. Więcej informacji o przetwarzaniu danych przez Google znajdziesz w dokumencie <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Jak Google wykorzystuje dane z witryn i aplikacji partnerów</a> oraz w <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Polityce Prywatności Google</a>.</li>
+        </ul>
     </section>
 
-    <!-- Section 3: Web Deletion Request Generator -->
-    <section class="doc-section" id="web-form" aria-labelledby="form-heading">
-      <h2 id="form-heading">3. Publiczny Formularz Internetowy Żądania Usunięcia Konta i Danych</h2>
-      
-      <p>
-        Jeżeli odinstalowałeś już aplikację, utraciłeś dostęp do urządzenia lub wolisz złożyć wniosek drogą korespondencyjną, skorzystaj z poniższego asystenta. Narzędzie wygeneruje poprawnie sformatowaną wiadomość e-mail do administratora.
-      </p>
+    <section>
+        <h2>4. Podstawy Prawne Przetwarzania (RODO)</h2>
+        <ul>
+            <li><strong>Art. 6 ust. 1 lit. b RODO:</strong> Wykonanie umowy o świadczenie usługi gry mobilnej i obsługi profilu gracza.</li>
+            <li><strong>Art. 6 ust. 1 lit. a RODO:</strong> Zgoda użytkownika – w przypadku wyświetlania spersonalizowanych reklam.</li>
+            <li><strong>Art. 6 ust. 1 lit. f RODO:</strong> Prawnie uzasadniony interes Administratora (wyświetlanie reklam w celu finansowania gry, bezpieczeństwo i moderacja).</li>
+        </ul>
+    </section>
 
-      <div class="callout">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <span>Zasady działania formularza</span>
+    <section id="deletion">
+        <h2>5. Procedura Usuwania Konta i Danych (Google Play Policy)</h2>
+        <p>Zgodnie z wymogami Google Play oferujemy dwie ścieżki złożenia wniosku o usunięcie konta i danych:</p>
+        
+        <div class="highlight-box">
+            <strong>Ścieżki usunięcia konta:</strong>
+            <ol>
+                <li><strong>Wewnątrz Aplikacji:</strong> Przejdź do zakładki <em>Profil Gracza</em> &rarr; wybierz <strong>„Usuń konto i zresetuj postępy”</strong>.</li>
+                <li><strong>Przez Stronę WWW / E-mail:</strong> Przygotuj treść wiadomości e-mail korzystając z poniższego formularza i wyślij ją z własnego programu pocztowego na adres <a href="mailto:ambroziak.hub@gmail.com">ambroziak.hub@gmail.com</a>.</li>
+            </ol>
         </div>
-        <p>
-          Ta strona jest publikowana statycznie i <strong>nie wysyła ani nie zapisuje formularzy</strong>. Aby złożyć wniosek, uzupełnij poniższe dane, naciśnij <strong>„Przygotuj e-mail z wnioskiem”</strong> i zatwierdź wysłanie („Wyślij”) w swoim programie pocztowym. Wniosek otrzymamy dopiero po faktycznym wysłaniu wiadomości. Jeśli program pocztowy się nie otworzy, skopiuj treść i wyślij ją ręcznie na <strong>ambroziak.hub@gmail.com</strong>.
-        </p>
-      </div>
 
-      <div class="callout callout-error">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Ostrzeżenie o bezpieczeństwie: Nigdy nie podawaj haseł</span>
+        <div class="warning-box">
+            <strong>Ważna informacja techniczna dotycząca strony WWW:</strong><br>
+            Poniższa strona internetowa jest witryną statyczną i <strong>nie wysyła ani nie zapisuje danych automatycznie w bazie</strong>. Kliknięcie przycisku generuje gotową wiadomość e-mail w Twoim programie pocztowym.
         </div>
-        <p>
-          <strong>NIGDY nie podawaj hasła do konta, kodów weryfikacyjnych SMS/e-mail ani tokenów sesyjnych.</strong> Podaj znany Ci identyfikator konta, np. adres e-mail lub Firebase UID. Administrator może poprosić o dodatkowe informacje, jeśli nie będzie mógł ustalić, którego konta dotyczy wniosek.
-        </p>
-      </div>
 
-      <div class="generator-box">
-        <form id="deletion-form" onsubmit="handleFormSubmit(event)">
-          
-          <div class="form-group">
-            <label class="form-label" for="login-method">Sposób logowania na konto <span style="color: var(--error);">*</span></label>
-            <select id="login-method" class="form-control" onchange="updateEmailPreview()" required>
-              <option value="google">Konto Google (Google Sign-In)</option>
-              <option value="email">Adres e-mail i hasło (Firebase Auth)</option>
-              <option value="guest">Konto gościa / anonimowe (Guest UID)</option>
-            </select>
-            <div class="form-hint">Wybierz metodę użytą podczas tworzenia konta w grze.</div>
-          </div>
+        <h3>Co zostaje usunięte?</h3>
+        <p>W ramach procesu usunięcia konta trwale wymazujemy: konto Firebase Auth, pseudonim, profil gracza, stan LexiCoins, przedmioty kosmetyczne, statystyki gier oraz listy znajomych.</p>
 
-          <div class="form-group">
-            <label class="form-label" for="account-id">Identyfikator konta (E-mail lub Firebase UID) <span style="color: var(--error);">*</span></label>
-            <input type="text" id="account-id" class="form-control" placeholder="np. twoj-email@gmail.com lub UID z profilu" oninput="updateEmailPreview()" required>
-            <div class="form-hint">Wpisz adres e-mail powiązany z kontem Google / rejestracją, a w przypadku konta gościa Twój UID (jeśli go znasz).</div>
-          </div>
+        <h3>Zasady dotyczące pozostałych danych:</h3>
+        <ul>
+            <li><strong>Wiadomości na czacie i wiadomości prywatne:</strong> Identyfikator nadawcy przy Twoich wiadomościach zostaje odłączony (wiadomości zostają oznaczone jako „Użytkownik usunięty”). Treść rozmowy u drugiego odbiorcy może pozostać widoczna dla zachowania spójności konwersacji.</li>
+            <li><strong>Zgłoszenia moderacyjne:</strong> Kopie zgłoszeń z udziałem konta mogą być przechowywane do 12 miesięcy ze względów bezpieczeństwa.</li>
+            <li><strong>Listy blokad u innych osób:</strong> Wpisy z Twoim UID na listach zablokowanych u innych graczy ulegają zanonimizowaniu.</li>
+        </ul>
 
-          <div class="form-group">
-            <label class="form-label" for="game-nickname">Nick w grze <span class="form-label-optional">(opcjonalny)</span></label>
-            <input type="text" id="game-nickname" class="form-control" placeholder="np. MistrzSlow99" oninput="updateEmailPreview()">
-            <div class="form-hint">Pomaga w szybszej weryfikacji rekordu w tabeli wyników.</div>
-          </div>
+        <h3>Formularz Przygotowania Wniosku E-mail</h3>
+        <div class="form-box">
+            <form onsubmit="generateMailto(event)">
+                <div class="form-group">
+                    <label for="login_method">Metoda logowania w grze:</label>
+                    <select id="login_method" required>
+                        <option value="Konto Google">Konto Google (Google Sign-In)</option>
+                        <option value="Email i Haslo">Konto E-mail i Hasło</option>
+                        <option value="Konto Gosc / Anonimowe">Konto Gościa / Anonimowe (podaj UID)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user_identifier">Adres e-mail konta lub Firebase UID gracza:</label>
+                    <input type="text" id="user_identifier" placeholder="np. jan.kowalski@gmail.com lub UID z profilu" required>
+                </div>
+                <div class="form-group">
+                    <label for="nickname">Pseudonim w grze (Nickname):</label>
+                    <input type="text" id="nickname" placeholder="np. MasterPlayer123">
+                </div>
+                <div class="form-group">
+                    <label for="contact_email">Adres e-mail do odpowiedzi (jeżeli inny niż konto):</label>
+                    <input type="email" id="contact_email" placeholder="np. moj-kontakt@gmail.com">
+                </div>
+                
+                <div class="warning-box" style="margin-bottom: 16px;">
+                    🔒 <strong>Wskazówka dotycząca bezpieczeństwa:</strong> Prosimy nie podawać haseł, kodów logowania ani tokenów dostępowych.
+                </div>
 
-          <div class="form-group">
-            <label class="form-label" for="contact-email">Adres e-mail do kontaktu i odpowiedzi <span class="form-label-optional">(opcjonalny, jeśli inny niż konta)</span></label>
-            <input type="email" id="contact-email" class="form-control" placeholder="twoj-kontakt@domena.pl" oninput="updateEmailPreview()">
-            <div class="form-hint">Wypełnij, jeśli piszesz z innego adresu lub posiadasz konto gościa i oczekujesz potwierdzenia.</div>
-          </div>
+                <button type="submit">Przygotuj e-mail z wnioskiem</button>
+            </form>
 
-          <div class="form-group">
-            <label class="form-label" for="request-scope">Zakres wniosku</label>
-            <input type="text" id="request-scope" class="form-control" value="Pełne usunięcie konta i powiązanych danych" readonly>
-            <div class="form-hint">
-              Zgodnie z architekturą gry obsługiwane jest wyłącznie pełne usunięcie konta. Opcje częściowe (np. wyzerowanie samego inwentarza czy wyłącznie czatu) nie są wspierane przez obecny proces backendu.
+            <div style="margin-top: 20px; font-size: 0.9rem; color: #475569;">
+                Możesz także samodzielnie wysłać wiadomość bezpośrednio na adres:<br>
+                <code>ambroziak.hub@gmail.com</code> z tytułem: <code>Żądanie usunięcia konta - Państwa Miasta</code>.
             </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="additional-notes">Dodatkowe informacje dla administratora <span class="form-label-optional">(opcjonalne)</span></label>
-            <textarea id="additional-notes" class="form-control" rows="3" placeholder="np. konto zostało założone około marca 2026 r.; grałem na urządzeniu Pixel" oninput="updateEmailPreview()"></textarea>
-            <div class="form-hint">Pomocne przy ręcznej weryfikacji tożsamości właściciela konta.</div>
-          </div>
-
-          <!-- Live Preview -->
-          <div class="preview-box">
-            <div class="preview-header">
-              <span class="preview-title">Podgląd przygotowywanej wiadomości e-mail:</span>
-            </div>
-            <pre class="preview-text" id="email-preview-text">Tutaj pojawi się wygenerowana treść...</pre>
-          </div>
-
-          <div id="copy-toast" class="toast-feedback" role="status" aria-live="polite">
-          </div>
-
-          <div class="button-group">
-            <button type="submit" class="btn btn-primary" id="btn-prepare-email">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="m22 2-7 20-4-9-9-4Z"></path>
-                <path d="M22 2 11 13"></path>
-              </svg>
-              <span>Przygotuj e-mail z wnioskiem</span>
-            </button>
-
-            <button type="button" class="btn btn-secondary" onclick="copyEmailBody()">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="0"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Kopiuj treść wiadomości</span>
-            </button>
-
-            <button type="button" class="btn btn-secondary" onclick="copyEmailAddress()">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="0"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-              <span>Kopiuj adres: ambroziak.hub@gmail.com</span>
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Manual fallback contact -->
-      <div class="contact-box">
-        <h3 style="margin-top: 0; color: var(--primary);">Ręczne złożenie wniosku poza przeglądarką</h3>
-        <p>
-          Jeśli nie posiadasz skonfigurowanego klienta poczty lub przycisk nie reaguje, wyślij zwykłą wiadomość e-mail ze swojej poczty na adres:
-        </p>
-        <div class="contact-email-row">
-          <span class="contact-email-address">ambroziak.hub@gmail.com</span>
-          <button type="button" class="btn btn-secondary btn-copy" onclick="copyEmailAddress()">Kopiuj adres e-mail</button>
         </div>
-        <p class="form-hint">
-          Tytuł wiadomości: <code>Wniosek o usunięcie konta – Państwa Miasta</code><br>
-          W treści podaj: Twój identyfikator konta (e-mail lub UID), sposób logowania oraz nick w grze.
-        </p>
-      </div>
-
-      <div class="callout">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <polyline points="16 11 18 13 22 9"></polyline>
-          </svg>
-          <span>Ręczna obsługa wniosków</span>
-        </div>
-        <p>
-          <strong>Wnioski są obsługiwane ręcznie po otrzymaniu wiadomości.</strong> W razie potrzeby administrator może poprosić o dodatkowe informacje, aby ustalić, czy wniosek dotyczy danego konta. Nie ma automatycznej weryfikacji ani potwierdzonego terminu realizacji. Nigdy nie wysyłaj haseł ani kodów jednorazowych.
-        </p>
-      </div>
     </section>
 
-    <!-- Section 4: Data Scope & Realities -->
-    <section class="doc-section" id="data-scope" aria-labelledby="scope-heading">
-      <h2 id="scope-heading">4. Realistyczny Zakres Usuwania i Ograniczenia Techniczne Bazy Danych</h2>
-      
-      <p class="lead-text">
-        Aplikacja próbuje usunąć rozpoznane dane powiązane z kontem. Nie gwarantuje to usunięcia wszystkich kopii ani rekordów, których aplikacja nie potrafi odnaleźć.
-      </p>
-
-      <p>
-        <strong>Opis działania procesu:</strong> Aplikacja podejmuje próbę usunięcia rozpoznanych danych z Realtime Database, a następnie konta Firebase Authentication. Jeśli aktualizacja bazy się powiedzie, ale usunięcie konta nie, albo wystąpi inny błąd, wynik może być częściowy i wymagać kontaktu z administratorem. Aplikacja aktualizuje wiadomości nadawcy tylko w rozmowach znalezionych przez jego skrzynkę; w tych wiadomościach zastępuje tekst oznaczeniem <em>„Użytkownik usunięty”</em> i usuwa wybrane pola nadawcy. Nie jest to anonimizacja kryptograficzna. Inne lub osierocone wiadomości mogą pozostać. Zgłoszenia moderacyjne (<code>moderationReports</code>) mogą nadal zawierać kopię treści i identyfikatory. Listy blokowanych graczy na kontach innych użytkowników mogą zachować UID. Wnioski e-mail są obsługiwane ręcznie.
-      </p>
-
-      <div class="table-container">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Kategoria Danych</th>
-              <th scope="col">Gdzie się znajdują</th>
-              <th scope="col">Co dzieje się po usunięciu konta?</th>
-              <th scope="col">Wyjątki i Ograniczenia</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Konto i Uwierzytelnienie</strong></td>
-              <td>Firebase Authentication</td>
-              <td>Aplikacja wywołuje usunięcie konta Firebase Authentication po aktualizacji rozpoznanych danych w bazie.</td>
-              <td>Jeśli którykolwiek etap zakończy się błędem, konto lub część danych może pozostać. Aplikacja nie potwierdza pełnego usunięcia.</td>
-            </tr>
-            <tr>
-              <td><strong>Profil Gracza i Statystyki</strong></td>
-              <td>Firebase Realtime Database (<code>/users/{uid}</code>, <code>/playerAccounts/{uid}</code>, <code>/playerStats</code>, <code>/playerProfiles</code>)</td>
-              <td>Usuwane są rozpoznane węzły profilu i statystyk, jeśli aktualizacja bazy się powiedzie.</td>
-              <td>Starsze, osierocone lub nieznane rekordy mogą pozostać; pełne usunięcie nie jest gwarantowane.</td>
-            </tr>
-            <tr>
-              <td><strong>Prywatne Wiadomości (Czat)</strong></td>
-              <td>Węzły konwersacji w bazie</td>
-              <td>Wiadomości nadawcy znalezione przez skrzynkę rozmów są aktualizowane: tekst zastępuje etykieta „Użytkownik usunięty”, a wybrane pola nadawcy są usuwane.</td>
-              <td>Nie jest to anonimizacja kryptograficzna. Wiadomości w nieodnalezionych rozmowach oraz wiadomości drugiego uczestnika mogą pozostać.</td>
-            </tr>
-            <tr>
-              <td><strong>Zgłoszenia Moderacyjne (Nadużycia)</strong></td>
-              <td>Węzeł <code>/moderationReports</code></td>
-              <td>Proces usuwania konta nie usuwa automatycznie tych wpisów.</td>
-              <td>Mogą zawierać UID i kopię treści. Aplikacja nie implementuje automatycznego terminu usunięcia; dodatkowe reguły produkcyjne nie zostały tu potwierdzone.</td>
-            </tr>
-            <tr>
-              <td><strong>Listy Blokowanych Użytkowników</strong></td>
-              <td>Profile innych graczy (<code>/blockedUsers</code>)</td>
-              <td>Identyfikator UID może pozostać zapisany na liście blokad innych osób.</td>
-              <td>Służy zapobieganiu przypadkowemu parowaniu z graczami, którzy wcześniej zablokowali dany profil.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="callout callout-warning">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-          </svg>
-          <span>Informacja o zgłoszeniach moderacyjnych</span>
-        </div>
-        <p>
-          Kod aplikacji nie usuwa zgłoszeń moderacyjnych podczas usuwania konta i nie określa ich terminu przechowywania. Nie potwierdzono dodatkowych ustawień retencji w środowisku produkcyjnym. Zgłoszenia mogą zawierać dane osobowe, w tym UID i kopię treści wiadomości.
-        </p>
-      </div>
+    <section>
+        <h2>6. Okres Przechowywania Danych (Retencja)</h2>
+        <ul>
+            <li><strong>Dane konta i profilu:</strong> do momentu usunięcia konta (realizacja wniosku e-mailowego do 14 dni).</li>
+            <li><strong>Zgłoszenia moderacyjne:</strong> do 12 miesięcy od zgłoszenia (lub do 180 dni od zamknięcia sprawy).</li>
+            <li><strong>Dane reklamowe AdMob:</strong> przetwarzane zgodnie z polityką retencji Google AdMob.</li>
+            <li><strong>Logi techniczne:</strong> do 90 dni.</li>
+        </ul>
     </section>
 
-    <!-- Section 5: Account Types and Data Collection -->
-    <section class="doc-section" id="accounts-types" aria-labelledby="accounts-heading">
-      <h2 id="accounts-heading">5. Metody Logowania i Typy Kont</h2>
-
-      <p>
-        Zakres danych gromadzonych przez grę zależy bezpośrednio od wybranej przez gracza metody logowania:
-      </p>
-
-      <div class="card-grid">
-        <div class="info-card">
-          <div class="info-card-header">
-            <h3 class="info-card-title">Logowanie Google</h3>
-            <span class="info-card-badge">GOOGLE SIGN-IN</span>
-          </div>
-          <p>
-            Wykorzystuje usługę Google Play / Google Firebase. Pobierane dane:
-          </p>
-          <ul>
-            <li>Identyfikator Firebase Auth UID (unikalny ciąg znaków przypisany do konta).</li>
-            <li>Adres e-mail konta Google (służy jako identyfikator logowania).</li>
-            <li>Publiczne imię / nazwa profilowa (opcjonalnie z konta Google).</li>
-            <li>Publiczny adres awatara (opcjonalnie, jeśli udostępniony przez Google).</li>
-          </ul>
-          <p class="form-hint">Aplikacja nie ma dostępu do hasła do Twojego konta Google.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-header">
-            <h3 class="info-card-title">Konto E-mail i Hasło</h3>
-            <span class="info-card-badge">FIREBASE AUTH</span>
-          </div>
-          <p>
-            Rejestracja bezpośrednia przy użyciu skrzynki pocztowej:
-          </p>
-          <ul>
-            <li>Adres e-mail podany przy rejestracji.</li>
-            <li>Firebase UID wygenerowany dla danego adresu.</li>
-            <li>Hasło zarządzane w całości przez mechanizmy Firebase Authentication.</li>
-          </ul>
-          <p class="form-hint">Administrator nie zna ani nie widzi jawnego hasła gracza.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-header">
-            <h3 class="info-card-title">Konto Gościa (Anonimowe)</h3>
-            <span class="info-card-badge">ANONIMOWE</span>
-          </div>
-          <p>
-            Gra bez podawania danych teleadresowych:
-          </p>
-          <ul>
-            <li>Anonimowy identyfikator Firebase UID generowany lokalnie na urządzeniu.</li>
-            <li>Wybrany pseudonim (nick) oraz postępy gry w bazie.</li>
-          </ul>
-          <div class="callout-error" style="padding: var(--space-xs) var(--space-sm); margin-top: var(--space-sm);">
-            <strong>Ważne sprostowanie:</strong> Odinstalowanie aplikacji samo w sobie <strong>NIE usuwa</strong> konta Firebase ani danych przechowywanych w bazie danych. Aby usunąć dane gościa, należy użyć przycisku w profilu przed odinstalowaniem lub podać UID drogą mailową.
-          </div>
-        </div>
-      </div>
+    <section>
+        <h2>7. Prawa Użytkownika i Kopia Danych</h2>
+        <p>Przysługuje Ci prawo do wglądu, poprawiania, ograniczenia oraz usunięcia danych, a także skargi do PUODO.</p>
+        <p><strong>Kopia danych:</strong> Aby otrzymać kopię swoich danych, wyślij e-mail na adres <a href="mailto:ambroziak.hub@gmail.com">ambroziak.hub@gmail.com</a> o tytule <code>Wniosek o kopię danych RODO</code>.</p>
+        <p><strong>Kontakt z Administratorem:</strong><br>
+        Hubert Ambroziak (osoba prywatna)<br>
+        E-mail: <a href="mailto:ambroziak.hub@gmail.com">ambroziak.hub@gmail.com</a><br>
+        Package Name: <code>com.panstwamiastahuba.game</code></p>
     </section>
 
-    <!-- Section 6: Legal Basis -->
-    <section class="doc-section" id="legal-basis" aria-labelledby="legal-heading">
-      <h2 id="legal-heading">6. Podstawy Prawne Przetwarzania Danych (RODO)</h2>
+    <footer>
+        &copy; 2026 Państwa Miasta (Hubert Ambroziak). Wszelkie prawa zastrzeżone.
+    </footer>
+</div>
 
-      <p>
-        Przetwarzanie danych graczy odbywa się zgodnie z przepisami Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO):
-      </p>
+<script>
+function generateMailto(event) {
+    event.preventDefault();
+    const loginMethod = document.getElementById('login_method').value;
+    const userIdentifier = document.getElementById('user_identifier').value;
+    const nickname = document.getElementById('nickname').value || 'Nie podano';
+    const contactEmail = document.getElementById('contact_email').value || userIdentifier;
 
-      <ul>
-        <li>
-          <strong>Art. 6 ust. 1 lit. b RODO (Niezbędność do wykonania umowy o świadczenie usługi gry):</strong><br>
-          Przetwarzanie identyfikatora użytkownika, stanu rozgrywki, rankingu oraz wiadomości czatu w celu umożliwienia wspólnej rozgrywki wieloosobowej online i synchronizacji postępów.
-        </li>
-        <li>
-          <strong>Art. 6 ust. 1 lit. f RODO (Prawnie uzasadniony interes administratora):</strong><br>
-          Zapewnienie bezpieczeństwa użytkowników, moderacja treści na czacie, zwalczanie wulgaryzmów i oszustw (anty-cheat), przeciwdziałanie nękaniu oraz obrona przed ewentualnymi roszczeniami prawnymi.
-        </li>
-        <li>
-          <strong>Art. 6 ust. 1 lit. c RODO (Wypełnienie obowiązku prawnego):</strong><br>
-          Rozpatrywanie wniosków dotyczących praw osób, których dane dotyczą (np. żądania usunięcia danych, żądania dostępu do danych) oraz ewentualne obowiązki sprawozdawcze.
-        </li>
-      </ul>
+    const subject = encodeURIComponent("Żądanie usunięcia konta - Państwa Miasta");
+    const bodyText = `Dzień dobry,\n\nZgłaszam wniosek o usunięcie mojego konta oraz powiązanych danych z aplikacji Państwa Miasta (com.panstwamiastahuba.game).\n\nSzczegóły konta:\n- Metoda logowania: ${loginMethod}\n- Identyfikator konta / E-mail / UID: ${userIdentifier}\n- Pseudonim w grze: ${nickname}\n- E-mail do kontaktu: ${contactEmail}\n\nRozumiem, że usunięcie konta skutkuje wymazaniem profilu, osiągnięć i monet LexiCoins.\n\nPozdrawiam.`;
+    
+    window.location.href = `mailto:ambroziak.hub@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+}
+</script>
 
-      <div class="callout">
-        <div class="callout-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <span>Sprostowanie dot. rozliczeń finansowych</span>
-        </div>
-        <p>
-          W niniejszej wersji polityki <strong>usunięto wcześniejsze błędne odwołanie do „spójności rozliczeń w ramach Google Play”</strong>. Aplikacja nie prowadzi rozliczeń finansowych ani sprzedaży płatnych subskrypcji/towarów w Google Play, w związku z czym przepisy podatkowo-księgowe dotyczące płatności konsumenckich nie stanowią podstawy retencji danych konta.
-        </p>
-      </div>
-
-      <h3>Wniosek o Kopię Danych (Prawo Dostępu – Art. 15 RODO)</h3>
-      <p>
-        Niniejsza witryna <strong>nie generuje automatycznego pliku JSON</strong>. Wniosek o kopię danych można wysłać ręcznie na adres <strong>ambroziak.hub@gmail.com</strong> z tematem <code>Wniosek o kopię danych – Państwa Miasta</code>. Wniosek nie jest automatycznie rejestrowany ani weryfikowany; administrator może poprosić o dodatkowe informacje. Strona nie określa terminu odpowiedzi.
-      </p>
-    </section>
-
-    <!-- Section 7: FAQ and Verification -->
-    <section class="doc-section" id="faq-section" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">7. Często Zadawane Pytania (FAQ)</h2>
-
-      <details class="faq-details">
-        <summary class="faq-summary">
-          <span>Czy odinstalowanie gry z telefonu usuwa moje dane?</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </summary>
-        <div class="faq-content">
-          <p>
-            <strong>Nie.</strong> Usunięcie aplikacji z telefonu nie usuwa samo przez się konta Firebase ani danych z bazy. Można rozpocząć próbę usunięcia w aplikacji albo wysłać e-mail; samo przygotowanie wiadomości na tej stronie nie składa wniosku.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq-details">
-        <summary class="faq-summary">
-          <span>Dlaczego nie ma opcji zresetowania wyłącznie czatu lub statystyk?</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </summary>
-        <div class="faq-content">
-          <p>
-            Aplikacja udostępnia próbę usunięcia konta, ale nie ma osobnych przycisków do czyszczenia wyłącznie czatu lub statystyk. Operacja nie gwarantuje usunięcia każdego powiązanego albo osieroconego rekordu.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq-details">
-        <summary class="faq-summary">
-          <span>Dlaczego po usunięciu konta drugi gracz widzi moje stare wiadomości?</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </summary>
-        <div class="faq-content">
-          <p>
-            Aplikacja próbuje zaktualizować wiadomości nadawcy w rozmowach odnalezionych przez jego skrzynkę. Inne wiadomości mogą pozostać, a operacja może zakończyć się błędem; nie jest to gwarancja kompletnej anonimizacji.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq-details">
-        <summary class="faq-summary">
-          <span>Dlaczego generator przygotowuje e-mail, zamiast wysłać wniosek samemu?</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </summary>
-        <div class="faq-content">
-          <p>
-            Ta strona jest hostowana statycznie na GitHub Pages i nie zapisuje ani nie wysyła wniosku. Link mailto może otworzyć program pocztowy, ale nie potwierdza, że wiadomość została wysłana lub dostarczona. Naciśnij „Wyślij” w programie pocztowym; jeśli nie otworzy się, użyj przycisków kopiowania i wyślij wiadomość ręcznie na ambroziak.hub@gmail.com.
-          </p>
-        </div>
-      </details>
-
-      <details class="faq-details">
-        <summary class="faq-summary">
-          <span>Jakie wymagania Google Play spełnia ta strona?</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </summary>
-        <div class="faq-content">
-          <p>
-            Ta strona opisuje dostępny sposób złożenia żądania, ale jej treść nie potwierdza wypełnienia wszystkich wymagań Google Play:
-          </p>
-          <ul>
-            <li>Strona jest publicznie dostępnym adresem HTTPS bez konieczności logowania.</li>
-            <li>Wskazuje dokładną ścieżkę usuwania konta bezpośrednio w aplikacji (Profil Gracza -> „Usuń konto i zresetuj postępy”).</li>
-            <li>Umożliwia złożenie wniosku o usunięcie konta przez Internet (dla graczy, którzy odinstalowali aplikację).</li>
-            <li>Wskazuje ograniczenia i dane, które mogą pozostać po próbie usunięcia.</li>
-          </ul>
-        </div>
-      </details>
-    </section>
-
-  </div>
-
-  <!-- Document Footer -->
-  <footer class="doc-footer">
-    <div class="footer-inner">
-      <div>
-        <p><strong>Państwa Miasta (com.panstwamiastahuba.game)</strong></p>
-        <p>Niezależna gra mobilna stworzona przez Huberta Ambroziaka.</p>
-        <p>Kontakt: ambroziak.hub@gmail.com</p>
-      </div>
-      <div>
-        <p>Polityka prywatności i procedura usuwania konta</p>
-        <p>Wszystkie czcionki serwowane lokalnie z zasobów systemowych urządzenia.</p>
-        <p>Brak zewnętrznych skryptów śledzących ani ciasteczek marketingowych.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Pure Vanilla JS - No external dependencies, hermetic execution.
-
-    function getFormValues() {
-      var loginMethodEl = document.getElementById('login-method');
-      var accountIdEl = document.getElementById('account-id');
-      var gameNicknameEl = document.getElementById('game-nickname');
-      var contactEmailEl = document.getElementById('contact-email');
-      var notesEl = document.getElementById('additional-notes');
-
-      var loginMethodVal = loginMethodEl ? loginMethodEl.value : 'google';
-      var loginMethodText = 'Konto Google';
-      if (loginMethodVal === 'email') {
-        loginMethodText = 'Adres e-mail i hasło';
-      } else if (loginMethodVal === 'guest') {
-        loginMethodText = 'Konto gościa (anonimowe)';
-      }
-
-      var accountId = accountIdEl ? accountIdEl.value.trim() : '';
-      var gameNickname = gameNicknameEl ? gameNicknameEl.value.trim() : '';
-      var contactEmail = contactEmailEl ? contactEmailEl.value.trim() : '';
-      var notes = notesEl ? notesEl.value.trim() : '';
-
-      return {
-        loginMethod: loginMethodText,
-        loginMethodRaw: loginMethodVal,
-        accountId: accountId,
-        gameNickname: gameNickname,
-        contactEmail: contactEmail,
-        notes: notes
-      };
-    }
-
-    function generateEmailContent() {
-      var data = getFormValues();
-      var idText = data.accountId ? data.accountId : '[WPISZ ADRES E-MAIL LUB FIREBASE UID]';
-      var nickText = data.gameNickname ? data.gameNickname : '[NIE PODANO / BRAK]';
-      var contactText = data.contactEmail ? data.contactEmail : '[ADRES NADAWCY WIADOMOŚCI]';
-      var notesText = data.notes ? data.notes : '[BRAK DODATKOWYCH UWAG]';
-
-      var body = 
-`Do: Hubert Ambroziak (ambroziak.hub@gmail.com)
-Dotyczy: Wniosek o pełne usunięcie konta i danych – gra Państwa Miasta (com.panstwamiastahuba.game)
-
-Dzień dobry,
-
-Niniejszym zwracam się z formalnym wnioskiem o trwałe usunięcie mojego konta gracza oraz powiązanych z nim danych osobowych z bazy gry Państwa Miasta.
-
-SZCZEGÓŁY IDENTYFIKACYJNE KONTA:
-- Sposób logowania: ` + data.loginMethod + `
-- Identyfikator konta (E-mail lub Firebase UID): ` + idText + `
-- Nick w grze (opcjonalny): ` + nickText + `
-- E-mail do potwierdzenia i kontaktu: ` + contactText + `
-- Zakres żądania: Pełne usunięcie konta i powiązanych danych
-
-DODATKOWE INFORMACJE:
-` + notesText + `
-
-OŚWIADCZENIE BEZPIECZEŃSTWA:
-Potwierdzam, że jestem prawnym dysponentem wskazanego konta. Zgodnie z instrukcją nie załączam do niniejszej wiadomości haseł ani jednorazowych kodów logowania.
-
-Proszę o potwierdzenie realizacji wniosku w odpowiedzi na niniejszą wiadomość.
-
-Z poważaniem,
-Właściciel Konta`;
-
-      return body;
-    }
-
-    function updateEmailPreview() {
-      var previewEl = document.getElementById('email-preview-text');
-      if (previewEl) {
-        previewEl.textContent = generateEmailContent();
-      }
-    }
-
-    function handleFormSubmit(event) {
-      if (event && event.preventDefault) {
-        event.preventDefault();
-      }
-
-      var data = getFormValues();
-      if (!data.accountId) {
-        var accountInput = document.getElementById('account-id');
-        if (accountInput) {
-          accountInput.focus();
-        }
-        showToast('Proszę podać identyfikator konta (adres e-mail lub UID) przed wysłaniem.');
-        return;
-      }
-
-      var subject = encodeURIComponent('Wniosek o usunięcie konta – Państwa Miasta (' + data.accountId + ')');
-      var body = encodeURIComponent(generateEmailContent());
-      var mailtoUrl = 'mailto:ambroziak.hub@gmail.com?subject=' + subject + '&body=' + body;
-
-      // Attempt to launch the mail client
-      window.location.href = mailtoUrl;
-
-      showToast('Ta strona nie wysłała wniosku. W programie pocztowym naciśnij „Wyślij”; jeśli poczta się nie otworzy, skopiuj treść i wyślij ją na ambroziak.hub@gmail.com.');
-    }
-
-    function copyEmailBody() {
-      var bodyText = generateEmailContent();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(bodyText).then(function() {
-          showToast('Treść wiadomości została skopiowana do schowka!');
-        }).catch(function() {
-          fallbackCopyText(bodyText, 'Treść wiadomości skopiowana do schowka!');
-        });
-      } else {
-        fallbackCopyText(bodyText, 'Treść wiadomości skopiowana do schowka!');
-      }
-    }
-
-    function copyEmailAddress() {
-      var email = 'ambroziak.hub@gmail.com';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function() {
-          showToast('Adres e-mail (ambroziak.hub@gmail.com) skopiowany do schowka!');
-        }).catch(function() {
-          fallbackCopyText(email, 'Adres e-mail skopiowany do schowka!');
-        });
-      } else {
-        fallbackCopyText(email, 'Adres e-mail skopiowany do schowka!');
-      }
-    }
-
-    function fallbackCopyText(text, successMsg) {
-      var textArea = document.createElement('textarea');
-      textArea.value = text;
-      textArea.style.position = 'fixed';
-      textArea.style.left = '-999999px';
-      textArea.style.top = '-999999px';
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        showToast('Nie udało się skopiować automatycznie. Proszę skopiować tekst ręcznie.');
-      }
-      document.body.removeChild(textArea);
-    }
-
-    function showToast(message) {
-      var toast = document.getElementById('copy-toast');
-      if (toast) {
-        toast.textContent = message;
-        toast.style.display = 'block';
-        setTimeout(function() {
-          toast.style.display = 'none';
-        }, 5000);
-      }
-    }
-
-    // Initialize preview on page load
-    window.addEventListener('DOMContentLoaded', function() {
-      updateEmailPreview();
-    });
-  </script>
 </body>
 </html>
-
-
-{"content":[{"text":"successfully downloaded text file (SHA: 89daaa50f4ad8a9256d2c254fbe055f6febd80e2)","type":"text"},{"resource":{"mimeType":"text/html; charset=utf-8","uri":"repo://Ambroziakhub/panstwa-miasta-online-huba-buba-studio/sha/2ca5b07f1e2e565192f16752e5e44ffb856cf2f8/contents/index.html"},"type":"resource"}]}
